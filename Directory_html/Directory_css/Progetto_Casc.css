@@ -1,0 +1,240 @@
+/*.css*/
+
+body {
+  /*vale per tutti gli elementi della pagina, è il corpo della pagina web*/
+  background-color: powderblue; /*sfondo azzurretto*/
+  display: flex; /*dimensione flessibile(flexbox)*/
+  flex-direction: column; /* Dispone tutti gli elementi della pagina in verticale */
+  align-items: center; /*centrato in orizzontale ogni elemento asse verticale*/
+  justify-content: flex-start; /*allinea elementi asse orizzontale*/
+  margin: 0; /*rimuovi margini*/
+  box-sizing: border-box; /* Include il padding nel calcolo dell'altezza e larghezza dell'elemento */
+}
+
+h1 {
+  /*vale per tutti gli header 1*/
+  margin-top: 1.2vh; /*sposta elemento verso alto di % dell'altezza della finestra*/
+  margin-bottom: 0vh; /*sposta elemento verso basso di % dell'altezza della finestra*/
+}
+
+.tris {
+  /*griglia che contiene la suddivisione delle caselle, quella dietro*/
+  width: 41vw; /*% della larghezza della finestra*/
+  height: 75vh; /*% della altezza della finestra*/
+  background-color: rgba(0, 76, 255, 0.404); /*colore background*/
+  border: 2px; /*contorni*/
+  padding: 2px; /*distanza tra bordo e contenuto*/
+
+  display: grid; /*griglia */
+  grid-template-columns: repeat(3, 1fr);
+  /*ripete per 3 volte colonne per lo spazio assegnato*/
+  grid-template-rows: repeat(3, 1fr);
+  /*ripete per 3 volte righe per lo spazio assegnato*/
+}
+
+.tris div {
+  /*ogni casella della griglia*/
+  background-color: rgba(0, 255, 128, 0.5); /*colore background*/
+  border: 1px solid black; /*contorno nero*/
+  color: black; /*colore testo*/
+
+  font-size: 8.75rem; /*grandezza font*/
+  display: grid; /*faccio una griglia interna alla cella per centrare la X*/
+  place-items: center; /*X centrata sia in verticale che in orizzontale*/
+
+  box-sizing: border-box; /* Include il padding nel calcolo dell'altezza e larghezza dell'elemento */
+  cursor: pointer; /*cursore*/
+}
+
+.casella-vincente {
+  /*solo casella vincente */
+  background-color: #00ff59 !important; /* Colore verde non visibile */
+  color: #000 !important; /*colore nero testo non visibile*/
+  animation: illumina 0.5s ease-in-out infinite alternate; /*animazione che gira infinte volte e si inverte*/
+}
+
+@keyframes illumina {
+  /*effetto speciale*/
+  from {
+    /*da il colore verde con ombra e con sfumatura di 10 pixel*/
+    box-shadow: 0 0 10px #00ff95;
+  }
+  to {
+    /*a ombra  che si espande finoa  30px con bagliore bianco di 20px*/
+    box-shadow:
+      0 0 20px #fff,
+      0 0 30px #22ff00;
+  }
+}
+
+.contenitore_turno {
+  /*indica il turno*/
+  display: flex; /*dimensione flessibile(flexbox)*/
+  justify-content: center; /*centrati al centro del contenitore*/
+  align-items: center; /*centrato in orizzontale ogni elemento asse verticale*/
+
+  width: 17vw; /*% della larghezza della finestra*/
+  height: 70vh; /*% della altezza della finestra*/
+  background-color: rgba(0, 255, 255, 0.335); /*colore background*/
+  border-radius: 50px; /*arrotondamento bordi*/
+
+  margin-top: -75.5vh; /*sposta elemento verso l'alto di % dell'altezza della finestra*/
+  margin-right: 75vw; /*spinge a destra di % della larghezza della finestra*/
+
+  font-family: Helvetica, sans-serif; /*usa font helvetica altrimenti sans*/
+  font-weight: bold; /*grassetto*/
+  font-size: 200px; /*grandezza font */
+  color: rgba(64, 0, 255, 0.342); /*colore font*/
+  border: 5px solid rgba(8, 0, 255, 0.744); /*grandezza contorni e colore*/
+}
+
+.contenitore_giocatore {
+  /*parola turno*/
+  display: flex; /*dimensione flessibile(flexbox)*/
+  justify-content: center; /*centrati al centro del contenitore*/
+  align-items: center; /*centrato in orizzontale ogni elemento asse verticale*/
+
+  font-size: 70px; /*grandezza font*/
+  font-family: Helvetica, sans-serif; /*usa font helvetica altrimenti sans*/
+  color: rgba(0, 0, 0, 0.654); /*colore font*/
+
+  margin-top: -70vh; /*sposta elemento verso l'alto di % dell'altezza della finestra*/
+  margin-left: -74.5vw; /*spinge a sinistra di % della larghezza della finestra*/
+}
+
+.padre_blocco {
+  /*blocco con caratteristiche per gli altri blocchi*/
+  display: flex; /*flessibile*/
+  flex-direction: row; /*dispongo elementi in righe, orizzontali*/
+  gap: 60px; /*spazio tra elementi*/
+}
+.blocchi {
+  /*blocco dove metto le immagini*/
+  margin-top: 4.6vh; /*sposta elemento verso l'alto di % dell'altezza della finestra*/
+  width: 42vw; /*% della larghezza della finestra*/
+  height: 550px; /*% della altezza della finestra*/
+  background-color: rgba(3, 202, 246, 0.953); /*colore background*/
+  border: 5px solid black; /*contorni*/
+  display: flex; /*fletbox*/
+}
+
+.inizia {
+  /*bottone inizia dove sopra metto scritta cpu e player*/
+  display: block; /*lo mostra come un blocco*/
+  background-color: rgba(3, 83, 255, 0.836); /*colore background*/
+  width: 18vw; /*% della larghezza della finestra*/
+  height: 7.2vh; /*% della altezza della finestra*/
+  border-radius: 150px; /*arrotondamento bordi*/
+  margin-top: -12.12vh; /*sposta elemento verso l'alto di % dell'altezza della finestra*/
+  margin-right: 25.4vh; /*sposta elemento verso destra di % dell'altezza della finestra*/
+  margin-left: 24.2vh; /*sposta elemento verso sinistra di % dell'altezza della finestra*/
+  position: relative; /*nonostante si muove dai margin, la sua posizione relativa rimane fissa, lo spazio originale resta occupato*/
+  z-index: 10; /*priorità visiva in alto*/
+  cursor: pointer; /*cursore*/
+}
+.scritte {
+  /*scritte cpu e player*/
+  font-family: Helvetica, sans-serif; /*tipo di font*/
+  font-size: 2.5rem; /*grandezza font*/
+  font-weight: bold; /*grassetto*/
+  text-align: center; /*testo centrato*/
+  color: white; /*colore bianco font*/
+  background: none; /*nessun colore background*/
+  border: none; /*nessun contorno*/
+}
+.modalita {
+  /*scritta modalita*/
+  font-family: "Times New Roman", Times, serif; /*tipo di font*/
+  font-size: 3rem; /*dimensione del font dell’elemento root, di solito 18px*/
+  font-weight: bold; /*grassetto*/
+  display: block; /*lo mostra come un blocco*/
+  background-color: rgba(0, 204, 255, 0.855); /*colore background*/
+  border: 5px solid black; /*contorni*/
+  width: 30vw; /*% della larghezza della finestra*/
+  height: 7vh; /*% della altezza della finestra*/
+  text-align: center; /*allinea al centro il testo*/
+  letter-spacing: 5px; /*distanza tra letter*/
+  border-radius: 10px; /*arrotondamento bordi*/
+}
+
+.nascosto {
+  /*nascondo elementi*/
+  display: none !important; /* Rende l'elemento invisibile e non occupa spazio nella pagina */
+}
+
+#messaggio {
+  /*messaggio header 2*/
+  /*vale solo per elemento con id messaggio*/
+  text-align: center; /*allineamento sull'asse orizzontale elemento*/
+  font-family: Arial; /*famiglia del font arial*/
+  height: 40px; /*altezza contenitore*/
+}
+
+.riga-bottoni {
+  /*riga dritta per i 2 bottoni*/
+  display: flex; /*flexbox*/
+  flex-direction: row; /*tutto in orizzontale*/
+  gap: 20px; /*spazio*/
+}
+
+#btn-cpu {
+  /*bottone cpu*/
+  margin-left: 11.5vh; /*sposta elemento verso sinistra di % dell'altezza della finestra*/
+  margin-top: 0.8vh; /*sposta elemento verso l'alto di % dell'altezza della finestra*/
+  cursor: pointer; /*cursore*/
+}
+#btn-player {
+  /*bottone player */
+  margin-left: 7.2vh; /*sposta elemento verso sinistra di % dell'altezza della finestra*/
+  margin-top: 0.8vh; /*sposta elemento verso l'alto di % dell'altezza della finestra*/
+  cursor: pointer; /*cursore*/
+}
+#schermata-fine {
+  /*schermata fine, gli sposto nella giusta posizione*/
+  position: absolute; /* Rende il blocco non influenzato da altri cambiamenti */
+
+  margin-top: 48.4vh; /*sposta elemento verso alto di % dell'altezza della finestra*/
+  margin-left: 145.4vh; /*sposta elemento verso sinistra di % dell'altezza della finestra*/
+
+  display: flex; /*flexbox*/
+  flex-direction: column; /* elementi in verticale*/
+  align-items: center; /*centrato*/
+  gap: 20px; /*spazio tra i bottoni*/
+  width: auto; /*mette una larghezza automatica adatta al contenitore*/
+}
+#schermata-fine button {
+  /*metto in ordine i bottoni*/
+  padding: 15px 30px; /* Spazio interno del bottone verticale e orizzontale */
+  font-size: 1.25rem; /*grandezza font*/
+  font-weight: bold; /*grassetto*/
+  cursor: pointer; /*cursore*/
+  border-radius: 8px; /*arrotondamento*/
+  border: 2px solid black; /*contorno nero*/
+  background-color: white; /*colore bianco sfondo*/
+  transition: 0.2s; /*Effetto di transizione quando cambiano i colori */
+}
+
+#btn-riavvia {
+  /*bottone riavvia*/
+  background-color: #fd0000 !important; /*colore background*/
+  color: white; /*colore testo*/
+}
+#btn-home {
+  /*bottone home*/
+  background-color: rgba(50, 205, 78, 0.786) !important; /*colore background*/
+  color: white; /*colore testo*/
+}
+
+.img_cpu {
+  /*immagine della cpu*/
+  margin-top: -62vh; /*sposta elemento verso l'alto di % dell'altezza della finestra*/
+  margin-right: 93vh; /*spinge a sinistra di % della altezza della finestra*/
+  width: 530px; /*larghezza immagine*/
+}
+
+.img_player {
+  /*immagine del player*/
+  margin-top: -50vh; /*sposta elemento verso l'alto di % dell'altezza della finestra*/
+  margin-right: -91vh; /*spinge a sinistra di % della altezza della finestra*/
+  width: 300px; /*larghezza immagine*/
+}

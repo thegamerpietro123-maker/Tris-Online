@@ -266,5 +266,5 @@ btnRiavvia.addEventListener("click", function () {
 
 btnHome.addEventListener("click", function () {
   //se la home viene schiacciata
-  window.location.href = "Progetto_Home.html"; /*vado in cartella home */
+  window.location.href = "index.html"; /*vado in cartella home */
 });
